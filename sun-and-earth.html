@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Renewable Energy 2: Sun and Earth – Technical English</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbf8f2; --surface: #ffffff; --ink: #1d2433; --muted: #5b6475; --line: #e3e0d8;
+    --hero-a: #2747d6; --hero-b: #0fa3c9;
+    --c: #f08c00; --soft: #ffe3a1; --strong: #a85400;
+    --ok: #1f7a4d; --ok-soft: #e3f1e9; --ko: #b23a2e; --ko-soft: #f8e3e0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12151c; --surface: #1b202b; --ink: #e9ecf2; --muted: #a3abbb; --line: #2c3342;
+      --hero-a: #2238a8; --hero-b: #0b7fa0;
+      --c: #ffb21f; --soft: #4a3510; --strong: #ffc24d;
+      --ok: #5cc48c; --ok-soft: #1f3a2c; --ko: #f08a7e; --ko-soft: #42231f;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Source Sans 3', system-ui, sans-serif; font-size: 17px; line-height: 1.6; }
+  a { color: var(--strong); }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+  h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; line-height: 1.2; }
+
+  header.hero {
+    color: #fff;
+    background:
+      radial-gradient(circle at 88% 22%, rgba(255,255,255,.14) 0 90px, transparent 91px),
+      radial-gradient(circle at 95% 80%, rgba(255,255,255,.08) 0 150px, transparent 151px),
+      linear-gradient(135deg, var(--hero-a), var(--hero-b));
+    padding: 22px 0 32px;
+  }
+  .back {
+    display: inline-block; margin-bottom: 22px; text-decoration: none;
+    font-size: 15px; font-weight: 700; color: #fff;
+    background: rgba(255,255,255,.16); padding: 6px 16px; border-radius: 999px;
+  }
+  .back:hover { background: rgba(255,255,255,.28); }
+  .hero-title { display: flex; align-items: center; gap: 16px; }
+  .hero-icon {
+    flex: none; width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center;
+    background: #ffb21f; color: #fff; box-shadow: 0 8px 20px -10px rgba(0,0,0,.4);
+  }
+  .hero-icon svg { width: 36px; height: 36px; }
+  h1 { font-size: clamp(30px, 6.5vw, 48px); margin: 0; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 12px; }
+  .badge { font-size: 13px; font-weight: 700; padding: 3px 12px; border-radius: 999px; background: rgba(255,255,255,.16); color: #fff; }
+  .lead { margin: 0; max-width: 640px; opacity: .92; }
+
+  nav.toc { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+  nav.toc .wrap { display: flex; gap: 6px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; }
+  nav.toc a {
+    flex: none; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--ink);
+    font-size: 14px; font-weight: 600; padding: 6px 12px 6px 10px;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+  }
+  nav.toc a svg { width: 16px; height: 16px; color: var(--c); }
+  nav.toc a:hover { border-color: var(--c); }
+
+  section { padding: 34px 0 10px; scroll-margin-top: 56px; }
+  .sec-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+  .sec-head .ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--c); color: #fff; flex: none; }
+  .sec-head .ico svg { width: 22px; height: 22px; }
+  h2 { font-size: 27px; margin: 0; }
+  h3 { font-size: 20px; margin: 0 0 8px; }
+  h4 { margin: 0 0 8px; font-size: 16px; }
+
+  .card {
+    position: relative; overflow: hidden;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    padding: 24px 20px 20px; margin: 16px 0;
+  }
+  .card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 8px; background: var(--c); }
+  .meta { font-size: 15px; color: var(--muted); }
+
+  .text-body p { margin: 0 0 12px; }
+  .text-body em { font-style: normal; font-weight: 700; color: var(--strong); }
+  .text-body .sub { font-weight: 700; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
+
+  button {
+    font: inherit; font-size: 15px; font-weight: 700;
+    padding: 8px 16px; border-radius: 999px; cursor: pointer;
+    border: 1.5px solid var(--ink); background: var(--ink); color: var(--bg);
+  }
+  button.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+  button.ghost:hover { border-color: var(--c); }
+  button:hover { filter: brightness(1.1); }
+  button:disabled { opacity: .5; cursor: default; }
+
+  textarea, input[type=text] {
+    width: 100%; font: inherit; font-size: 16px; color: var(--ink);
+    background: var(--bg); border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 12px;
+  }
+  textarea:focus, input[type=text]:focus { outline: none; border-color: var(--c); }
+  textarea { min-height: 70px; resize: vertical; }
+  .model { display: none; margin-top: 8px; padding: 10px 14px; border-radius: 10px; background: var(--soft); font-size: 15px; }
+  .model.show { display: block; }
+
+  .ex-item { margin: 16px 0; }
+  .ex-item .prompt { font-weight: 600; margin-bottom: 6px; }
+  .ex-item .hint { font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+  .fb { font-size: 14px; margin-top: 4px; min-height: 1.2em; }
+  input.right, textarea.right { border-color: var(--ok); background: var(--ok-soft); }
+  input.wrong, textarea.wrong { border-color: var(--ko); background: var(--ko-soft); }
+  .fb.right { color: var(--ok); font-weight: 600; }
+  .fb.wrong { color: var(--ko); }
+  .score { font-weight: 700; margin-left: 6px; padding: 4px 12px; border-radius: 999px; background: var(--soft); color: var(--strong); }
+  .score:empty { display: none; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  td:first-child { font-weight: 700; color: var(--strong); }
+  tbody tr:hover { background: var(--soft); }
+  .table-scroll { overflow-x: auto; }
+  #glossSearch { margin: 14px 0 8px; }
+
+  /* ---------- Scenes (animation without audio) ---------- */
+  .card.scenes { width: min(1180px, calc(100vw - 32px)); margin-left: calc((100% - min(1180px, calc(100vw - 32px))) / 2); }
+  .sgrid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 20px; align-items: start; }
+  @media (max-width: 820px) { .sgrid { grid-template-columns: 1fr; } }
+  .stage { position: relative; width: 100%; aspect-ratio: 5 / 3; border-radius: 12px; overflow: hidden; background: #cfe8ff; border: 1px solid var(--line); }
+  .stage svg { display: block; width: 100%; height: 100%; }
+  .cap {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 16px;
+    background: rgba(15, 23, 42, .84); color: #fff; font-size: 18px; line-height: 1.4; font-weight: 600;
+    transition: opacity .3s;
+  }
+  .cap:empty { display: none; }
+  .cap.hide { opacity: 0; }
+  .sbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+  .sprog { flex: 1; min-width: 120px; height: 10px; border-radius: 999px; background: var(--soft); position: relative; overflow: hidden; }
+  .sprog i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--c); border-radius: 999px; }
+  .qbox input:disabled { opacity: .6; }
+  .steps { font-size: 14px; font-weight: 700; color: var(--strong); }
+  .sstatus { font-size: 15px; color: var(--muted); margin-top: 8px; }
+  .qbox { display: none; padding: 16px; border-radius: 14px; background: var(--soft); }
+  .qbox.show { display: block; }
+  .qhint { padding: 16px; border-radius: 14px; border: 2px dashed var(--soft); color: var(--muted); font-size: 15px; }
+  .squest:has(.qbox.show) .qhint, .squest:has(.done.show) .qhint { display: none; }
+  .done { display: none; margin-top: 14px; padding: 14px 16px; border-radius: 14px; background: var(--ok-soft); color: var(--ok); font-weight: 700; }
+  .done.show { display: block; }
+
+  .schema { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+  @media (max-width: 620px) { .schema { grid-template-columns: 1fr; } }
+  .scol h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-family: 'Source Sans 3', sans-serif; margin: 0 0 8px; }
+  .scol h4::after { content: ' →'; color: var(--c); }
+  .scol:last-child h4::after { content: ''; }
+  .sbox {
+    min-height: 40px; margin: 0 0 8px; padding: 8px 12px; border-radius: 10px;
+    border: 2px dashed var(--line); color: var(--muted); font-weight: 700; font-size: 15px;
+    display: flex; align-items: center; transition: background .3s, border-color .3s;
+  }
+  .sbox.cur { border-color: var(--c); background: var(--soft); }
+  .sbox.filled { border-style: solid; border-color: var(--ok); background: var(--ok-soft); color: var(--ok); }
+
+  /* animations: they run only while the scene plays */
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes flow { to { stroke-dashoffset: -32; } }
+  @keyframes puff { 0% { transform: translate(0, 0) scale(.6); opacity: .9; } 100% { transform: translate(12px, -60px) scale(1.9); opacity: 0; } }
+  @keyframes flick { to { transform: scaleY(.7); } }
+  @keyframes glow { from { opacity: .35; } to { opacity: 1; } }
+  @keyframes photon { 0% { transform: translate(0, 0); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate(170px, 80px); opacity: .9; } }
+  @keyframes ray { 0% { opacity: 0; } 30%, 100% { opacity: 1; } }
+  @keyframes belt { 0% { transform: translate(0, 0); opacity: 1; } 85% { opacity: 1; } 100% { transform: translate(150px, 0); opacity: 0; } }
+  @keyframes rock { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+  @keyframes neutron { 0% { transform: translate(-46px, 0); opacity: 1; } 35% { transform: translate(-12px, 0); opacity: 1; } 40%, 100% { transform: translate(-12px, 0); opacity: 0; } }
+  @keyframes splitL { 0%, 38% { transform: translate(0, 0); } 70%, 100% { transform: translate(-22px, -14px); } }
+  @keyframes splitR { 0%, 38% { transform: translate(0, 0); } 70%, 100% { transform: translate(22px, 14px); } }
+  @keyframes flash { 0%, 38% { opacity: 0; transform: scale(.3); } 50% { opacity: 1; transform: scale(1.2); } 100% { opacity: 0; transform: scale(1.6); } }
+  @keyframes wave { from { transform: translate(0, 0); } to { transform: translate(-40px, 0); } }
+  .spin { transform-box: fill-box; transform-origin: center; animation: spin 2.4s linear infinite; }
+  .spin.slow { animation-duration: 4s; }
+  .flow { stroke-dasharray: 10 6; animation: flow .9s linear infinite; }
+  .puff { transform-box: fill-box; transform-origin: center; animation: puff 3s ease-out infinite; }
+  .flick { transform-box: fill-box; transform-origin: 50% 100%; animation: flick .35s ease-in-out infinite alternate; }
+  .glow { animation: glow 1.4s ease-in-out infinite alternate; }
+  .photon { animation: photon 1.8s linear infinite; }
+  .ray { animation: ray 1.5s ease-out both; }
+  .belt { animation: belt 4.5s linear infinite; }
+  .rock { transform-box: fill-box; transform-origin: center; animation: rock 1.4s ease-in-out infinite alternate; }
+  .neutron { animation: neutron 3s linear infinite; }
+  .splitL { animation: splitL 3s ease-in-out infinite; }
+  .splitR { animation: splitR 3s ease-in-out infinite; }
+  .flash { transform-box: fill-box; transform-origin: center; animation: flash 3s ease-out infinite; }
+  .wave { animation: wave 2s linear infinite; }
+  @keyframes lift { from { transform: translate(0, 0); } to { transform: translate(0, -34px); } }
+  .lift { animation: lift 2.5s ease-in-out infinite alternate; }
+  @keyframes tide { from { transform: translate(0, 0); } to { transform: translate(0, -24px); } }
+  .tide { animation: tide 4s ease-in-out infinite alternate; }
+  .tide.fast { animation-duration: 1.6s; }
+  .spin.fast { animation-duration: .9s; }
+  .stage.paused * { animation-play-state: paused !important; }
+
+  .locknote { display: none; margin: 4px 0 10px; padding: 10px 14px; border-radius: 10px; background: var(--soft); color: var(--strong); font-weight: 700; font-size: 15px; }
+  #textCard.locked .locknote { display: block; }
+  #textCard.locked .text-body { filter: blur(7px); user-select: none; pointer-events: none; }
+  #glossary.locked .locknote { display: block; }
+  #glossary.locked .table-scroll, #glossary.locked #glossSearch { filter: blur(7px); pointer-events: none; user-select: none; }
+  #glossary.locked button,
+  #textCard.locked button { pointer-events: none; opacity: .4; }
+  main > section { display: none; }
+  main > section.on { display: block; }
+  nav.toc a.on { border-color: var(--c); background: var(--soft); }
+  .excard { display: none; }
+  .excard.active { display: block; }
+  .exnav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 14px 0; }
+  .exnav .where { font-weight: 700; color: var(--strong); font-size: 15px; }
+  .gate { font-size: 14px; color: var(--muted); }
+  footer { padding: 40px 0; color: var(--muted); font-size: 14px; }
+
+  /* flashcards */
+  .fc-wrap { max-width: 600px; margin: 18px auto 0; }
+  .fc-info { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+  .fc-bar { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; margin-bottom: 12px; }
+  .fc-fill { height: 100%; width: 0; background: var(--c); transition: width .4s ease; }
+  .fc-dots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 14px; }
+  .fc-dots button { width: 32px; height: 32px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 13px; font-weight: 600; }
+  .fc-dots button.seen { border-color: var(--c); color: var(--strong); }
+  .fc-dots button.active { background: var(--c); border-color: transparent; color: #fff; font-weight: 700; }
+  .fc-scene { height: 300px; perspective: 1200px; cursor: pointer; margin-bottom: 14px; }
+  .fc-card { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.4,0,.2,1); }
+  .fc-card.flipped { transform: rotateY(180deg); }
+  .fc-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 24px; text-align: center; }
+  .fc-back { transform: rotateY(180deg); background: var(--soft); }
+  .fc-tag { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--strong); margin-bottom: 12px; }
+  .fc-q { font-family: 'Fraunces', Georgia, serif; font-size: 21px; line-height: 1.4; }
+  .fc-a { font-size: 17px; line-height: 1.6; }
+  .fc-a strong { color: var(--strong); }
+  .fc-hint { font-size: 13px; color: var(--muted); margin-top: 14px; }
+  .fc-ctrl { display: flex; gap: 8px; }
+  .fc-ctrl button { flex: 1; }
+  .fc-ctrl .fc-flip { flex: 2; }
+  .fc-say { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; padding: 0; border-radius: 50%; font-size: 20px; line-height: 1; display: grid; place-items: center; }
+  .fc-say.on { background: var(--strong); }
+  .fc-done { display: none; text-align: center; padding: 24px 0; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a href="index.html" class="back">← Technical English</a>
+    <div class="hero-title">
+      <span class="hero-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+      <h1>Renewable Energy 2: Sun and Earth</h1>
+    </div>
+    <div class="badges">
+      <span class="badge">Energy</span>
+    </div>
+    <p class="lead">An animation in scenes with the text as subtitles and questions after each sentence, the complete text, online exercises with instant feedback, flashcards and a glossary. The text and the glossary can be downloaded.</p>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#glossary" data-sec="glossary" onclick="event.preventDefault(); goStep(stepOf('glossary'))"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M8 7h8M8 11h6"/></svg>Glossary</a>
+    <a href="#scenes" data-sec="scenes" onclick="event.preventDefault(); goStep(stepOf('scenes'))"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>Scenes</a>
+    <a href="#text" data-sec="text" onclick="event.preventDefault(); goStep(stepOf('text'))"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>Text</a>
+    <a href="#exercises" data-sec="exercises" onclick="event.preventDefault(); goStep(stepOf('exercises'))"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Exercises</a>
+    <a href="#flashcards" data-sec="flashcards" onclick="event.preventDefault(); goStep(stepOf('flashcards'))"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>Flashcards</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div class="exnav" id="stepTop"></div>
+
+  <section id="glossary">
+    <div class="sec-head"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M8 7h8M8 11h6"/></svg></span><h2>Glossary</h2></div>
+    <div class="locknote">The glossary is hidden while you are doing the scenes.</div>
+    <p class="meta">Read the glossary before you start: you will need these words in the scenes and in the exercises. It is hidden while you are doing the scenes and becomes available again when you finish.</p>
+    <input type="text" id="glossSearch" placeholder="Search a term in English or Italian…" oninput="renderGlossary()">
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Term</th><th>Definition</th><th>Italiano</th></tr></thead>
+        <tbody id="glossBody"></tbody>
+      </table>
+    </div>
+    <div class="row"><button onclick="downloadGlossary()">Download glossary (Word)</button></div>
+  </section>
+
+  <section id="scenes">
+    <div class="sec-head"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span><h2>Scenes</h2></div>
+    <p class="meta">Watch each scene and read the text that appears. When a sentence disappears, a question appears: answer it. If the answer is wrong, the sentence appears again. When you finish a scene, a box of the diagram below is completed.</p>
+    <div class="card scenes">
+      <div class="sgrid">
+        <div>
+          <div class="stage" id="stage"></div>
+          <div class="sbar">
+            <button id="playBtn" onclick="startScene()">▶ Start</button>
+            <div class="sprog" id="sprog"><i></i></div>
+            <span class="steps" id="steps"></span>
+          </div>
+          <div class="sstatus" id="sstatus">Press Start to watch the first scene.</div>
+        </div>
+        <div class="squest">
+          <div class="qhint">The question will appear here when the text disappears.</div>
+          <div class="qbox" id="qbox"></div>
+          <div class="done" id="sdone">Well done! The diagram is complete. Use it to write your summary in exercise 8.</div>
+        </div>
+      </div>
+      <div class="schema" id="schema"></div>
+    </div>
+  </section>
+
+  <section id="text">
+    <div class="sec-head"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg></span><h2>Text</h2></div>
+    <p class="meta">Here is the complete text of the scenes. It is hidden while you are doing the scenes and becomes available again when you finish.</p>
+    <article class="card" id="textCard">
+      <div class="locknote">The text is hidden while you are doing the scenes. Finish the scenes to read it.</div>
+      <h3>Renewable energy 2: sun and earth</h3>
+      <div class="text-body" id="textBody"></div>
+      <div class="row"><button class="ghost" onclick="downloadText()">Download text (Word)</button></div>
+    </article>
+  </section>
+
+  <section id="exercises">
+    <div class="sec-head"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><h2>Exercises</h2></div>
+    <p class="meta">Type your answers, then press <strong>Check</strong>. Wrong answers are marked in red: try again. The solution of a sentence is shown only after you have tried it at least twice.</p>
+
+    <div class="card excard">
+      <h3>1. Key words</h3>
+      <p class="meta">Write the English word from the text (in orange) that corresponds to each Italian word.</p>
+      <div id="keyEx"></div>
+      <div class="row">
+        <button onclick="checkEx('key')">Check</button>
+        <button class="ghost" onclick="showSolutions('key')">Show solutions</button>
+        <button class="ghost" onclick="resetEx('key')">Reset</button>
+        <span class="score" id="keyScore"></span>
+      </div>
+    </div>
+    <div class="card excard">
+      <h3>2. Label the picture</h3>
+      <p class="meta">Write the name of each numbered part of the picture.</p>
+      <div class="stage" id="labelPic" style="aspect-ratio:30/13;margin-top:12px"></div>
+      <div id="labelEx"></div>
+      <div class="row">
+        <button onclick="checkEx('label')">Check</button>
+        <button class="ghost" onclick="showSolutions('label')">Show solutions</button>
+        <button class="ghost" onclick="resetEx('label')">Reset</button>
+        <span class="score" id="labelScore"></span>
+      </div>
+    </div>
+    <div class="card excard">
+      <h3>3. Vocabulary</h3>
+      <p class="meta">Write the technical term that matches each definition.</p>
+      <div id="vocabEx"></div>
+      <div class="row">
+        <button onclick="checkEx('vocab')">Check</button>
+        <button class="ghost" onclick="showSolutions('vocab')">Show solutions</button>
+        <button class="ghost" onclick="resetEx('vocab')">Reset</button>
+        <span class="score" id="vocabScore"></span>
+      </div>
+    </div>
+    <div class="card excard">
+      <h3>4. Complete the sentences</h3>
+      <p class="meta">Complete each sentence with one technical word. The first letter is given.</p>
+      <div id="gapEx"></div>
+      <div class="row">
+        <button onclick="checkEx('gap')">Check</button>
+        <button class="ghost" onclick="showSolutions('gap')">Show solutions</button>
+        <button class="ghost" onclick="resetEx('gap')">Reset</button>
+        <span class="score" id="gapScore"></span>
+      </div>
+    </div>
+    <div class="card excard">
+      <h3>5. Technical descriptions</h3>
+      <p class="meta">Rewrite each sentence starting with the words given, without changing its meaning.</p>
+      <div id="passiveEx"></div>
+      <div class="row">
+        <button onclick="checkEx('passive')">Check</button>
+        <button class="ghost" onclick="showSolutions('passive')">Show solutions</button>
+        <button class="ghost" onclick="resetEx('passive')">Reset</button>
+        <span class="score" id="passiveScore"></span>
+      </div>
+    </div>
+    <div class="card excard">
+      <h3>6. Describing a process</h3>
+      <p class="meta">Join the two sentences into one, starting with the words given. Remember: <strong>after</strong> is followed by a subject and a verb, while <strong>after that</strong> stands alone, like <strong>then</strong>.</p>
+      <div id="processEx"></div>
+      <div class="row">
+        <button onclick="checkEx('process')">Check</button>
+        <button class="ghost" onclick="showSolutions('process')">Show solutions</button>
+        <button class="ghost" onclick="resetEx('process')">Reset</button>
+        <span class="score" id="processScore"></span>
+      </div>
+    </div>
+    <div class="card excard">
+      <h3>7. Translation</h3>
+      <p class="meta">Translate the sentences into English, then compare your translation with the model.</p>
+      <div id="transEx"></div>
+    </div>
+
+    <div class="card excard">
+      <h3>8. Summary</h3>
+      <p class="meta">Explain how electricity is produced by a solar furnace, a solar cell, a geothermal plant and from biomass (100–150 words). For at least one process use <strong>first</strong>, <strong>then</strong>, <strong>after that</strong> and <strong>finally</strong>. Use the diagram you completed in the scenes, then compare your summary with the model.</p>
+      <textarea id="summary" style="min-height:160px" placeholder="Write your summary…"></textarea>
+      <div class="row"><button class="ghost" id="summaryBtn" disabled onclick="toggleModel('summaryModel', this)">Show model answer</button><span class="gate" id="summaryGate"></span></div>
+      <div class="model" id="summaryModel"></div>
+    </div>
+  </section>
+
+  <section id="flashcards">
+    <div class="sec-head"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg></span><h2>Flashcards</h2></div>
+    <p class="meta">Answer each question aloud, in English. Then turn the card and compare your answer with the model answer.</p>
+    <div class="fc-wrap">
+      <div id="fcMain">
+        <div class="fc-info"><span id="fcCount"></span><span id="fcPct"></span></div>
+        <div class="fc-bar"><div class="fc-fill" id="fcFill"></div></div>
+        <div class="fc-dots" id="fcDots"></div>
+        <div class="fc-scene" onclick="fcFlip()">
+          <div class="fc-card" id="fcCard">
+            <div class="fc-face"><button type="button" class="fc-say" id="fcSayQ" title="Listen" onclick="event.stopPropagation(); fcSay('q')">🔊</button><div class="fc-tag">Question · answer aloud</div><div class="fc-q" id="fcQ"></div><div class="fc-hint">↻ tap the card to see the model answer</div></div>
+            <div class="fc-face fc-back"><button type="button" class="fc-say" id="fcSayA" title="Listen" onclick="event.stopPropagation(); fcSay('a')">🔊</button><div class="fc-tag">Model answer</div><div class="fc-a" id="fcA"></div></div>
+          </div>
+        </div>
+        <div class="fc-ctrl">
+          <button class="ghost" id="fcPrev" onclick="fcGo(-1)">← Back</button>
+          <button class="ghost fc-flip" onclick="fcFlip()">Turn the card</button>
+          <button id="fcNext" onclick="fcGo(1)">Next →</button>
+        </div>
+      </div>
+      <div class="fc-done" id="fcDone">
+        <h3>All done!</h3>
+        <p class="meta">You have answered all the questions. Go back to the cards you found difficult and try again.</p>
+        <div class="row" style="justify-content:center"><button onclick="fcRestart()">↺ Start again</button></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="exnav" id="stepBottom"></div>
+</main>
+
+<footer>
+  <div class="wrap"><div class="row" style="margin:0 0 14px"><button class="ghost" onclick="restartAll()">↺ Start everything again</button></div>Technical English · Electronics and Electrotechnics · Renewable Energy 2: Sun and Earth</div>
+</footer>
+
+<script>
+/* ---------- Text ---------- */
+const TEXT = [
+  '<span class="sub">The solar furnace.</span> There are two different ways of producing electricity from the sun: solar furnaces and solar cells. In a solar furnace, hundreds of flat mirrors follow the sun and <em>reflect</em> its rays onto a large curved mirror. The curved mirror <em>concentrates</em> the rays on a small area, where the temperature can reach more than 3,000 °C.',
+  '<span class="sub">From heat to electricity.</span> This heat is used to boil water. The steam is collected in a steam drum and then sent to a turbine, which turns a generator. After it leaves the turbine, the steam is cooled in a condenser and turns back into water.',
+  '<span class="sub">The solar cell.</span> A solar cell, or photovoltaic cell, turns sunlight directly into electricity. It is made of two thin <em>layers</em> of semiconducting material, usually silicon: an n-type semiconductor and a p-type semiconductor. The area where the two layers meet is called the <em>junction</em>.',
+  '<span class="sub">How a solar cell works.</span> Light is made of streams of tiny particles of energy called photons. When a photon <em>hits</em> an atom of the semiconductor, it can pass its energy to one of the atom\'s electrons. The electron becomes free and moves out of the atom. The free electrons flow from the n-type layer, through a wire, to the p-type layer, and this flow is an electric current.',
+  '<span class="sub">Geothermal energy.</span> Geothermal energy uses the heat inside the Earth. In regions with volcanic activity, rocks deep underground are heated naturally. Holes are <em>drilled</em> thousands of metres deep, and cold water is pumped down an <em>injection well</em>, where the hot rocks heat it. The hot water returns to the surface under pressure and passes through a <em>heat exchanger</em>, where its heat produces steam to turn a turbine.',
+  '<span class="sub">Geothermal hotspots.</span> These natural hotspots are found only in a few places, such as Iceland, Japan, New Zealand and California. In Italy, one of the first geothermal power stations in the world was built at Larderello, in Tuscany. However, geothermal energy is not completely renewable, because the hot rocks can slowly <em>cool down</em>.',
+  '<span class="sub">Biomass and biofuels.</span> Biomass is organic material, such as wood, <em>crops</em> and household waste. It can be burnt in incinerators to boil water and produce steam for a turbine. When waste <em>decomposes</em>, it also produces methane gas, which can be burnt as fuel. Some crops are grown specially to make biofuels, like bioethanol and biodiesel, which can be used in cars or burnt to generate electricity. Biomass is not completely clean, because burning it releases carbon dioxide, although the plants <em>absorbed</em> this gas while they were growing.'
+];
+
+/* ---------- Diagram ---------- */
+const SCHEMA = [
+  { title: 'Solar furnace', boxes: ['b1', 'b2'] },
+  { title: 'Solar cells', boxes: ['b3', 'b4'] },
+  { title: 'Earth and biomass', boxes: ['b5', 'b6', 'b7'] }
+];
+
+/* ---------- Scene drawings (no words: the answer is in the text) ---------- */
+const SKY = '<rect width="400" height="240" fill="#cfe8ff"/>';
+const GRASS = '<rect y="190" width="400" height="50" fill="#9ccf7a"/>';
+const ROOM = '<rect width="400" height="240" fill="#e8eef6"/><rect y="205" width="400" height="35" fill="#cbd5e1"/>';
+const PUFFS = (x, y, col = '#ffffff') => [0, -1, -2].map(d => `<circle class="puff" cx="${x}" cy="${y}" r="9" fill="${col}" style="animation-delay:${d}s"/>`).join('');
+const FLAME = (x, y) => `<path class="flick" d="M${x - 10} ${y} Q${x - 12} ${y - 16} ${x} ${y - 28} Q${x + 12} ${y - 16} ${x + 10} ${y} Z" fill="#ff7a00"/><path class="flick" style="animation-delay:-.2s" d="M${x - 5} ${y} Q${x - 6} ${y - 9} ${x} ${y - 16} Q${x + 6} ${y - 9} ${x + 5} ${y} Z" fill="#ffd23f"/>`;
+const BULB = (x, y) => `<g class="glow"><circle cx="${x}" cy="${y}" r="20" fill="#fff59d"/></g><circle cx="${x}" cy="${y}" r="11" fill="#ffe14d" stroke="#8a6d00" stroke-width="2"/><rect x="${x - 6}" y="${y + 10}" width="12" height="9" fill="#777"/>`;
+const WHEEL = (x, y, r, cls = 'spin') => `<g class="${cls}"><circle cx="${x}" cy="${y}" r="${r}" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>${[0, 45, 90, 135].map(a => `<line x1="${x - r}" y1="${y}" x2="${x + r}" y2="${y}" stroke="#475569" stroke-width="3" transform="rotate(${a} ${x} ${y})"/>`).join('')}</g>`;
+const PIPE = (d, col = '#f8fafc', w = 14) => `<path d="${d}" stroke="#64748b" stroke-width="${w}" fill="none" stroke-linejoin="round"/><path class="flow" d="${d}" stroke="${col}" stroke-width="${Math.round(w / 2.5)}" fill="none" stroke-linejoin="round"/>`;
+const BUBBLES = (x, y, col) => [0, -1, -2].map(d => `<circle class="puff" cx="${x}" cy="${y}" r="4" fill="${col}" style="animation-delay:${d}s"/>`).join('');
+const SUN = (x, y) => `<g class="glow"><circle cx="${x}" cy="${y}" r="30" fill="#fde68a"/></g><circle cx="${x}" cy="${y}" r="20" fill="#facc15" stroke="#eab308" stroke-width="2"/>`;
+const RAY = (x1, y1, x2, y2) => `<path class="flow" d="M${x1} ${y1} L${x2} ${y2}" stroke="#f59e0b" stroke-width="2.5"/>`;
+const GEN = (x, y) => `<rect x="${x}" y="${y}" width="56" height="44" rx="8" fill="#cbd5e1" stroke="#64748b" stroke-width="3"/><g class="spin slow">${[-3, 0, 3].map(o => `<ellipse cx="${x + 28}" cy="${y + 22 + o}" rx="20" ry="8" fill="none" stroke="#d97706" stroke-width="2"/>`).join('')}</g>`;
+const LAYERS = (x, y, w) => `<rect x="${x}" y="${y}" width="${w}" height="48" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/><rect x="${x}" y="${y + 48}" width="${w}" height="48" fill="#fca5a5" stroke="#7f1d1d" stroke-width="2"/><rect class="glow" x="${x}" y="${y + 45}" width="${w}" height="6" fill="#fde047"/>`;
+const PANEL = (x, y) => `<g transform="translate(${x} ${y}) skewX(-15)"><rect width="110" height="70" fill="#1e3a8a" stroke="#94a3b8" stroke-width="3"/>${[1, 2, 3].map(i => `<path d="M${i * 27.5} 0 V70" stroke="#94a3b8" stroke-width="1.5"/>`).join('')}${[1, 2].map(i => `<path d="M0 ${i * 23.3} H110" stroke="#94a3b8" stroke-width="1.5"/>`).join('')}</g>`;
+
+const SCENES = [
+  { box: 'b1', label: 'mirrors',
+    svg: SKY + GRASS + SUN(50, 40) +
+      [60, 100, 140, 180].map((x, i) => `<g transform="rotate(-25 ${x} 180)"><rect x="${x - 14}" y="176" width="28" height="6" fill="#e0f2fe" stroke="#475569" stroke-width="1.5"/></g><path d="M${x} 182 L${x} 192" stroke="#475569" stroke-width="2"/>`).join('') +
+      [60, 100, 140, 180].map(x => RAY(60, 60, x, 176) + RAY(x, 176, 330, 110)).join('') +
+      '<path d="M350 40 Q300 115 350 190 L380 190 L380 40 Z" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>' +
+      '<path d="M350 40 Q300 115 350 190" stroke="#e0f2fe" stroke-width="6" fill="none"/>' +
+      [70, 95, 120, 145, 170].map(y => RAY(328, y + (115 - y) * 0.1, 250, 115)).join('') +
+      '<rect x="244" y="118" width="12" height="72" fill="#64748b"/><g class="glow"><circle cx="250" cy="115" r="12" fill="#fb923c"/></g>'
+  },
+  { box: 'b2', label: 'steam drum',
+    svg: ROOM +
+      '<g class="glow"><circle cx="40" cy="150" r="26" fill="#fb923c"/></g>' + [0, 1, 2].map(i => RAY(0, 100 + i * 25, 40, 150)).join('') +
+      '<rect x="60" y="110" width="110" height="60" rx="30" fill="#94a3b8" stroke="#334155" stroke-width="3"/>' +
+      '<rect x="72" y="140" width="86" height="22" rx="10" fill="#3b82f6"/>' + BUBBLES(95, 140, '#ffffff') + BUBBLES(125, 138, '#ffffff') +
+      PIPE('M140 110 L140 60 L200 60') +
+      '<polygon points="200,40 260,30 260,90 200,80" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>' + WHEEL(230, 60, 20) +
+      '<rect x="260" y="57" width="30" height="7" fill="#475569"/>' + GEN(290, 38) +
+      '<path class="flow" d="M346 50 L370 50 L370 36" stroke="#f59e0b" stroke-width="4" fill="none"/>' + BULB(370, 22) +
+      PIPE('M230 90 L230 150', '#e2e8f0', 12) +
+      '<rect x="190" y="150" width="90" height="40" rx="8" fill="#bfdbfe" stroke="#334155" stroke-width="2"/>' +
+      PIPE('M190 180 L170 180 L170 160', '#bfdbfe', 10)
+  },
+  { box: 'b3', label: 'layers and junction',
+    svg: SKY + PANEL(30, 120) + SUN(60, 40) +
+      '<path d="M150 150 L200 90 M150 150 L200 186" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 4"/>' +
+      LAYERS(200, 90, 180)
+  },
+  { box: 'b4', label: 'photons and electrons',
+    svg: SKY + SUN(40, 35) +
+      LAYERS(120, 110, 220) +
+      [0, -0.6, -1.2].map((d, i) => `<circle class="photon" cx="${60 + i * 10}" cy="${30 + i * 5}" r="6" fill="#facc15" stroke="#ca8a04" style="animation-delay:${d}s"/>`).join('') +
+      '<path d="M340 125 H380 V40 H100 V190 H120" stroke="#475569" stroke-width="4" fill="none"/>' +
+      '<path class="flow" d="M340 125 H380 V40 H100 V190 H120" stroke="#2563eb" stroke-width="2" fill="none"/>' +
+      BULB(240, 40)
+  },
+  { box: 'b5', label: 'heat exchanger',
+    svg: SKY.replace('height="240"', 'height="70"') +
+      '<rect y="70" width="400" height="100" fill="#a16207"/><rect y="170" width="400" height="70" fill="#b91c1c"/>' +
+      '<rect class="glow" y="170" width="400" height="70" fill="#f97316" opacity=".6"/>' +
+      '<rect x="150" y="30" width="110" height="40" fill="#e5e7eb" stroke="#6b7280" stroke-width="2"/>' + WHEEL(240, 50, 12) + PUFFS(180, 22) +
+      PIPE('M110 50 L110 215 L290 215', '#bfdbfe', 12) +
+      PIPE('M290 215 L290 50 L262 50', '#fca5a5', 12) +
+      '<rect x="160" y="38" width="36" height="24" rx="4" fill="#94a3b8" stroke="#334155"/><path d="M164 50 h28" stroke="#ef4444" stroke-width="3"/>' +
+      '<path d="M70 50 L110 50" stroke="#64748b" stroke-width="10"/>' + WHEEL(70, 50, 10)
+  },
+  { box: 'b6', label: 'hotspots',
+    svg: SKY + GRASS +
+      '<path d="M20 190 L110 70 L130 70 L220 190 Z" fill="#78716c" stroke="#44403c" stroke-width="2"/><g class="glow"><path d="M110 70 L130 70 L124 84 L116 84 Z" fill="#f97316"/></g>' +
+      PUFFS(120, 60, '#d1d5db') +
+      '<rect x="260" y="140" width="80" height="50" fill="#e5e7eb" stroke="#6b7280" stroke-width="2"/>' + PUFFS(285, 130) + PUFFS(315, 126) +
+      [240, 360].map(x => `<path d="M${x} 190 l-4 -14 M${x} 190 l4 -14" stroke="#9ca3af" stroke-width="2"/>` + PUFFS(x, 170, '#f1f5f9')).join('') +
+      '<rect x="370" y="40" width="12" height="80" rx="6" fill="#fff" stroke="#475569" stroke-width="2"/><rect class="lower" x="373" y="70" width="6" height="45" fill="#ef4444"/><circle cx="376" cy="124" r="9" fill="#ef4444" stroke="#475569" stroke-width="2"/>'
+  },
+  { box: 'b7', label: 'biomass',
+    svg: SKY + GRASS +
+      [0, 1, 2].map(i => `<rect x="${20 + i * 6}" y="${168 - i * 12}" width="60" height="12" rx="6" fill="#92400e" stroke="#451a03"/>`).join('') +
+      [100, 112, 124].map(x => `<path d="M${x} 190 L${x} 150" stroke="#ca8a04" stroke-width="3"/><ellipse cx="${x}" cy="146" rx="4" ry="9" fill="#eab308"/>`).join('') +
+      '<rect x="150" y="160" width="30" height="30" fill="#16a34a" stroke="#14532d"/><rect x="146" y="154" width="38" height="8" fill="#15803d"/>' +
+      '<rect x="230" y="110" width="90" height="80" fill="#a8a29e" stroke="#57534e" stroke-width="2"/><rect x="250" y="150" width="34" height="30" fill="#292524"/>' + FLAME(267, 178) +
+      '<rect x="295" y="50" width="16" height="60" fill="#78716c"/>' + PUFFS(303, 42, '#9ca3af') +
+      '<path class="belt" d="M190 175 L200 175" stroke="#475569" stroke-width="4"/>' +
+      '<rect x="350" y="140" width="34" height="50" rx="4" fill="#22c55e" stroke="#14532d" stroke-width="2"/><rect x="356" y="148" width="22" height="14" fill="#dcfce7"/><path d="M384 155 q10 0 10 12 l0 12" stroke="#14532d" stroke-width="3" fill="none"/>'
+  }
+];
+
+/* one stop per sentence of the subtitles: the scene pauses after each sentence and asks about it */
+const STOPS = {
+  b1: [
+    [{ q: 'What are the two ways of producing electricity from the sun?', all: [['furnace'], ['cell']], sol: 'Solar furnaces and solar cells.' }],
+    [{ q: 'What do the flat mirrors follow?', all: [['sun']], sol: 'The sun.' },
+     { q: 'Where do they reflect its rays?', all: [['curved', 'mirror']], sol: 'Onto a large curved mirror.' }],
+    [{ q: 'What temperature can the small area reach?', all: [['3000', '3,000', '3 000', 'three thousand']], sol: 'More than 3,000 °C.' }]
+  ],
+  b2: [
+    [{ q: 'What is the heat used for?', all: [['boil', 'water', 'steam']], sol: 'To boil water.' }],
+    [{ q: 'Where is the steam collected?', all: [['drum']], sol: 'In a steam drum.' },
+     { q: 'What does the turbine turn?', all: [['generator']], sol: 'A generator.' }],
+    [{ q: 'Where is the steam cooled?', all: [['condenser']], sol: 'In a condenser.' }]
+  ],
+  b3: [
+    [{ q: 'What does a solar cell turn into electricity?', all: [['sunlight', 'light', 'sun']], sol: 'Sunlight.' }],
+    [{ q: 'What material is usually used?', all: [['silicon']], sol: 'Silicon.' },
+     { q: 'What are the two types of semiconductor?', all: [['n'], ['p']], sol: 'An n-type and a p-type semiconductor.' }],
+    [{ q: 'What is the area where the two layers meet called?', all: [['junction']], sol: 'The junction.' }]
+  ],
+  b4: [
+    [{ q: 'What are the tiny particles of light called?', all: [['photon']], sol: 'Photons.' }],
+    [{ q: 'What can a photon pass to an electron?', all: [['energy']], sol: 'Its energy.' }],
+    [{ q: 'What happens to the electron?', any: ['free', 'moves out', 'leaves'], min: 1, sol: 'It becomes free and moves out of the atom.' }],
+    [{ q: 'What is the flow of free electrons?', all: [['current', 'electricity']], sol: 'An electric current.' }]
+  ],
+  b5: [
+    [{ q: 'What heat does geothermal energy use?', all: [['earth', 'inside', 'underground']], sol: 'The heat inside the Earth.' }],
+    [{ q: 'In which regions are the rocks heated naturally?', all: [['volcan']], sol: 'In regions with volcanic activity.' }],
+    [{ q: 'How deep are the holes?', all: [['thousand']], sol: 'Thousands of metres deep.' },
+     { q: 'What heats the cold water?', all: [['rock']], sol: 'The hot rocks.' }],
+    [{ q: 'Where does the heat of the hot water produce steam?', all: [['exchanger']], sol: 'In a heat exchanger.' }]
+  ],
+  b6: [
+    [{ q: 'Name two countries with geothermal hotspots.', any: ['iceland', 'japan', 'new zealand', 'california', 'usa', 'united states', 'america', 'italy'], min: 2, sol: 'Iceland, Japan, New Zealand, California (USA).' }],
+    [{ q: 'Where is the Italian geothermal power station?', any: ['larderello', 'tuscany'], min: 1, sol: 'At Larderello, in Tuscany.' }],
+    [{ q: 'Why is geothermal energy not completely renewable?', any: ['cool'], min: 1, sol: 'Because the hot rocks can slowly cool down.' }]
+  ],
+  b7: [
+    [{ q: 'What is biomass? Give one example.', any: ['wood', 'crop', 'waste', 'organic', 'rubbish'], min: 1, sol: 'Organic material, such as wood, crops and household waste.' }],
+    [{ q: 'Where can it be burnt?', all: [['incinerator']], sol: 'In incinerators.' }],
+    [{ q: 'What gas does waste produce when it decomposes?', all: [['methane']], sol: 'Methane.' }],
+    [{ q: 'Name one biofuel.', any: ['bioethanol', 'biodiesel', 'ethanol', 'diesel'], min: 1, sol: 'Bioethanol or biodiesel.' }],
+    [{ q: 'What does burning biomass release?', all: [['carbon dioxide', 'co2', 'carbon']], sol: 'Carbon dioxide.' }]
+  ]
+};
+
+/* ---------- Exercises ---------- */
+const ART = (...ws) => ws.flatMap(w => [w, 'a ' + w, 'an ' + w, 'the ' + w]);
+const AFTER = (subj, v1, rest1, main) => {
+  const out = [];
+  v1.forEach(v => main.forEach(m => out.push(`after ${subj} ${v} ${rest1} ${m}`.replace(/\s+/g, ' ').trim())));
+  return out;
+};
+const EXERCISES = {
+  key: [
+    { prompt: 'riflettono (riflettere)', ok: ['reflect'] },
+    { prompt: 'concentra', ok: ['concentrates'] },
+    { prompt: 'strati', ok: ['layers'] },
+    { prompt: 'giunzione', ok: ['junction'] },
+    { prompt: 'colpisce', ok: ['hits'] },
+    { prompt: 'trivellati, perforati', ok: ['drilled'] },
+    { prompt: 'pozzo di iniezione', ok: ['injection well'] },
+    { prompt: 'scambiatore di calore', ok: ['heat exchanger'] },
+    { prompt: 'raffreddarsi', ok: ['cool down'] },
+    { prompt: 'colture, raccolti', ok: ['crops'] },
+    { prompt: 'si decompone', ok: ['decomposes'] },
+    { prompt: 'assorbito', ok: ['absorbed'] }
+  ],
+  label: [
+    { prompt: 'Number 1', ok: ['photons', 'the photons', 'photon', 'a photon', 'sunlight', 'light'] },
+    { prompt: 'Number 2', ok: ART('n-type layer', 'n-type semiconductor', 'n type layer', 'n type semiconductor', 'n-type', 'n type') },
+    { prompt: 'Number 3', ok: ART('junction') },
+    { prompt: 'Number 4', ok: ART('p-type layer', 'p-type semiconductor', 'p type layer', 'p type semiconductor', 'p-type', 'p type') },
+    { prompt: 'Number 5', ok: ART('wire', 'electric current', 'current', 'free electrons', 'electrons') },
+    { prompt: 'Number 6', ok: ART('injection well', 'well') },
+    { prompt: 'Number 7', ok: ['hot rocks', 'the hot rocks', 'rocks', 'the rocks', 'hot rock'] },
+    { prompt: 'Number 8', ok: ART('heat exchanger') },
+    { prompt: 'Number 9', ok: ART('turbine', 'steam turbine') },
+    { prompt: 'Number 10', ok: ART('generator') }
+  ],
+  vocab: [
+    { prompt: 'a plant that uses mirrors to concentrate the sun\'s rays and produce very high temperatures', ok: ART('solar furnace') },
+    { prompt: 'a tiny particle of light energy', ok: ART('photon') },
+    { prompt: 'a material, such as silicon, that conducts electricity better than an insulator but less well than a conductor', ok: ART('semiconductor') },
+    { prompt: 'a very small particle with a negative electric charge', ok: ART('electron') },
+    { prompt: 'a device that turns sunlight directly into electricity', ok: ART('solar cell', 'photovoltaic cell', 'pv cell') },
+    { prompt: 'a group of solar cells joined together', ok: ART('solar panel', 'photovoltaic panel') },
+    { prompt: 'a place where the heat of the Earth is very close to the surface', ok: ART('hotspot', 'hot spot') },
+    { prompt: 'a plant where rubbish is burnt', ok: ART('incinerator') },
+    { prompt: 'a gas produced when organic waste decomposes, which can be burnt as fuel', ok: ['methane', 'the methane', 'methane gas'] },
+    { prompt: 'a fuel made from plants, such as bioethanol or biodiesel', ok: ART('biofuel') },
+    { prompt: 'organic material, such as wood, crops and waste, used to produce energy', ok: ['biomass', 'the biomass'] },
+    { prompt: 'connected with the heat inside the Earth', ok: ['geothermal'] }
+  ],
+  gap: [
+    { prompt: 'Solar panels work on cloudy days too, but they produce less electricity because less l________ reaches them.', ok: ['light'] },
+    { prompt: 'Silicon is the most common s________ used to make solar cells.', ok: ['semiconductor'] },
+    { prompt: 'Solar panels produce nothing at n________, so the energy must be stored in batteries.', ok: ['night'] },
+    { prompt: 'In Iceland, most homes are heated with water from g________ sources.', ok: ['geothermal'] },
+    { prompt: 'The deeper you drill into the Earth, the higher the t________ of the rocks.', ok: ['temperature'] },
+    { prompt: 'On farms, animal waste can be used to produce b________, a gas for heating and cooking.', ok: ['biogas'] },
+    { prompt: 'If biofuel crops are grown instead of food, the price of f________ may rise.', ok: ['food'] },
+    { prompt: 'A large solar farm needs a lot of s________, so it is often built in the desert.', ok: ['space'] },
+    { prompt: 'Burning wood releases carbon d________ into the atmosphere.', ok: ['dioxide'] },
+    { prompt: 'The panels face south, so that they receive the maximum amount of s________ during the day.', ok: ['sunlight', 'sun'] }
+  ],
+  passive: [
+    { prompt: 'The mirrors reflect the sun\'s rays onto a curved mirror.', start: 'The sun\'s rays …',
+      ok: ['the sun\'s rays are reflected onto a curved mirror', 'the sun\'s rays are reflected onto a curved mirror by the mirrors', 'the sun\'s rays are reflected by the mirrors onto a curved mirror'], sol: 'The sun\'s rays are reflected onto a curved mirror (by the mirrors).' },
+    { prompt: 'The heat boils the water in the steam drum.', start: 'The water in the steam drum …',
+      ok: ['the water in the steam drum is boiled by the heat', 'the water in the steam drum is boiled'], sol: 'The water in the steam drum is boiled by the heat.' },
+    { prompt: 'Manufacturers make most solar cells from silicon.', start: 'Most solar cells …',
+      ok: ['most solar cells are made from silicon', 'most solar cells are made of silicon', 'most solar cells are made from silicon by manufacturers', 'most solar cells are made of silicon by manufacturers', 'most solar cells are made by manufacturers from silicon'], sol: 'Most solar cells are made from silicon (by manufacturers).' },
+    { prompt: 'A photon frees an electron from the atom.', start: 'An electron …',
+      ok: ['an electron is freed from the atom by a photon', 'an electron is freed by a photon from the atom', 'an electron is freed from the atom'], sol: 'An electron is freed from the atom by a photon.' },
+    { prompt: 'Engineers drill holes thousands of metres deep.', start: 'Holes …',
+      ok: ['holes are drilled thousands of metres deep', 'holes are drilled thousands of metres deep by engineers', 'holes are drilled by engineers thousands of metres deep', 'holes are drilled thousands of meters deep', 'holes are drilled thousands of meters deep by engineers'], sol: 'Holes are drilled thousands of metres deep (by engineers).' },
+    { prompt: 'The hot rocks heat the cold water.', start: 'The cold water …',
+      ok: ['the cold water is heated by the hot rocks'], sol: 'The cold water is heated by the hot rocks.' },
+    { prompt: 'Farmers grow some crops specially for biofuels.', start: 'Some crops …',
+      ok: ['some crops are grown specially for biofuels', 'some crops are grown specially for biofuels by farmers', 'some crops are grown by farmers specially for biofuels'], sol: 'Some crops are grown specially for biofuels (by farmers).' },
+    { prompt: 'The city will build a new incinerator next year.', start: 'A new incinerator …',
+      ok: ['a new incinerator will be built next year', 'a new incinerator will be built next year by the city', 'a new incinerator will be built by the city next year'], sol: 'A new incinerator will be built next year (by the city).' }
+  ],
+  process: [
+    { prompt: 'A photon hits an atom. Then an electron becomes free.', start: 'After a photon …',
+      ok: AFTER('a photon', ['hits', 'has hit'], 'an atom', ['an electron becomes free']), sol: 'After a photon hits (has hit) an atom, an electron becomes free.' },
+    { prompt: 'The flat mirrors reflect the rays. Then the curved mirror concentrates them.', start: 'After the flat mirrors …',
+      ok: AFTER('the flat mirrors', ['reflect', 'have reflected'], 'the rays', ['the curved mirror concentrates them']), sol: 'After the flat mirrors reflect (have reflected) the rays, the curved mirror concentrates them.' },
+    { prompt: 'The water boils. Then the steam is collected in the steam drum.', start: 'After the water …',
+      ok: AFTER('the water', ['boils', 'has boiled'], '', ['the steam is collected in the steam drum']), sol: 'After the water boils (has boiled), the steam is collected in the steam drum.' },
+    { prompt: 'The cold water goes down the injection well. Then it is heated by the hot rocks.', start: 'After the cold water …',
+      ok: AFTER('the cold water', ['goes', 'has gone'], 'down the injection well', ['it is heated by the hot rocks', 'the water is heated by the hot rocks', 'the cold water is heated by the hot rocks']), sol: 'After the cold water goes (has gone) down the injection well, it is heated by the hot rocks.' },
+    { prompt: 'The steam leaves the turbine. Then it is cooled in the condenser.', start: 'After the steam …',
+      ok: AFTER('the steam', ['leaves', 'has left'], 'the turbine', ['it is cooled in the condenser', 'the steam is cooled in the condenser']), sol: 'After the steam leaves (has left) the turbine, it is cooled in the condenser.' },
+    { prompt: 'The waste decomposes. Then it produces methane.', start: 'After the waste …',
+      ok: AFTER('the waste', ['decomposes', 'has decomposed'], '', ['it produces methane', 'the waste produces methane', 'it produces methane gas']), sol: 'After the waste decomposes (has decomposed), it produces methane.' }
+  ]
+};
+
+const TRANS = [
+  ['Gli specchi riflettono i raggi del sole su un grande specchio curvo.', 'The mirrors reflect the sun\'s rays onto a large curved mirror.'],
+  ['Una cella solare è fatta di due strati di materiale semiconduttore.', 'A solar cell is made of two layers of semiconducting material.'],
+  ['Quando un fotone colpisce un atomo, un elettrone diventa libero.', 'When a photon hits an atom, an electron becomes free.'],
+  ['L\'acqua fredda viene pompata nel pozzo e riscaldata dalle rocce calde.', 'The cold water is pumped down the well and heated by the hot rocks.'],
+  ['L\'energia geotermica non è del tutto rinnovabile.', 'Geothermal energy is not completely renewable.'],
+  ['Alcune colture vengono coltivate apposta per produrre biocarburanti.', 'Some crops are grown specially to produce biofuels.']
+];
+
+const NUM = (n, x, y) => `<circle cx="${x}" cy="${y}" r="13" fill="#1d2433" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-size="${n > 9 ? 12 : 15}" font-weight="700" fill="#fff" font-family="sans-serif">${n}</text>`;
+const LABEL_SVG = '<svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Solar cell and geothermal plant with numbered parts">' +
+  '<rect width="600" height="260" fill="#cfe8ff"/>' +
+  /* solar cell */
+  '<circle cx="35" cy="35" r="20" fill="#facc15" stroke="#eab308" stroke-width="2"/>' +
+  [0, 1, 2].map(i => `<path d="M${55 + i * 30} ${45 + i * 4} L${95 + i * 30} ${95}" stroke="#f59e0b" stroke-width="2.5"/><circle cx="${95 + i * 30}" cy="95" r="5" fill="#facc15" stroke="#ca8a04"/>`).join('') +
+  '<rect x="60" y="105" width="190" height="45" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/>' +
+  '<rect x="60" y="150" width="190" height="45" fill="#fca5a5" stroke="#7f1d1d" stroke-width="2"/>' +
+  '<rect x="60" y="147" width="190" height="6" fill="#fde047"/>' +
+  '<path d="M250 120 L275 120 L275 230 L40 230 L40 180 L60 180" stroke="#475569" stroke-width="3" fill="none"/>' +
+  '<circle cx="160" cy="230" r="10" fill="#ffe14d" stroke="#8a6d00" stroke-width="2"/>' +
+  /* geothermal */
+  '<rect x="300" y="90" width="300" height="100" fill="#a16207"/><rect x="300" y="190" width="300" height="70" fill="#dc2626"/>' +
+  '<path d="M340 90 L340 225 L540 225 L540 90" stroke="#64748b" stroke-width="10" fill="none"/>' +
+  '<path d="M340 90 L340 225" stroke="#60a5fa" stroke-width="4"/><path d="M540 225 L540 90" stroke="#f87171" stroke-width="4"/>' +
+  '<rect x="500" y="45" width="60" height="40" rx="6" fill="#94a3b8" stroke="#334155" stroke-width="2"/>' +
+  '<path d="M500 65 L455 65" stroke="#64748b" stroke-width="7"/>' +
+  '<circle cx="440" cy="65" r="15" fill="#e2e8f0" stroke="#475569" stroke-width="3"/><path d="M425 65 H455 M440 50 V80" stroke="#475569" stroke-width="2"/>' +
+  '<rect x="400" y="62" width="25" height="6" fill="#475569"/>' +
+  '<rect x="355" y="45" width="45" height="40" rx="6" fill="#64748b" stroke="#475569" stroke-width="2"/>' +
+  '<path d="M500 80 L340 80 L340 90" stroke="#64748b" stroke-width="7" fill="none"/>' +
+  NUM(1, 135, 70) + NUM(2, 225, 127) + NUM(3, 46, 150) + NUM(4, 225, 175) + NUM(5, 290, 180) + NUM(6, 318, 150) + NUM(7, 440, 210) + NUM(8, 530, 30) + NUM(9, 440, 30) + NUM(10, 378, 30) +
+  '</svg>';
+
+const SUMMARY_MODEL = 'Electricity can be produced from the sun in two ways. In a solar furnace, flat mirrors reflect the sun\'s rays onto a curved mirror, which concentrates them and produces a very high temperature. The heat boils water, and the steam turns a turbine connected to a generator. A solar cell, instead, is made of an n-type and a p-type layer of silicon. When photons hit the atoms, electrons become free and flow through a wire: this is an electric current. Geothermal plants use the heat inside the Earth: cold water is pumped down an injection well, heated by the hot rocks, and its heat produces steam in a heat exchanger. Finally, biomass, such as wood, crops and waste, can be burnt in incinerators, and some crops are used to make biofuels.';
+
+const GLOSSARY = [
+  ['solar power', 'energy from the sun used to produce electricity', 'energia solare'],
+  ['solar furnace', 'a plant that uses mirrors to concentrate the sun\'s rays and produce very high temperatures', 'forno solare'],
+  ['mirror', 'a flat or curved surface that reflects light', 'specchio'],
+  ['to reflect', 'to send back light from a surface', 'riflettere'],
+  ['ray', 'a narrow line of light', 'raggio'],
+  ['curved', 'not straight, with the shape of a curve', 'curvo'],
+  ['to concentrate', 'to bring together in one small area', 'concentrare'],
+  ['to boil', 'to become so hot that it turns into steam', 'bollire'],
+  ['steam drum', 'a large closed container where steam is collected', 'corpo cilindrico, collettore di vapore'],
+  ['condenser', 'the part where steam is cooled and turns back into water', 'condensatore'],
+  ['solar cell / photovoltaic cell', 'a device that turns sunlight directly into electricity', 'cella solare / cella fotovoltaica'],
+  ['solar panel', 'a group of solar cells joined together', 'pannello solare'],
+  ['layer', 'a level of material that lies over or under another', 'strato'],
+  ['semiconductor / semiconducting', 'a material, such as silicon, that conducts electricity better than an insulator but less well than a conductor', 'semiconduttore / semiconduttore (agg.)'],
+  ['silicon', 'a chemical element used to make solar cells and microchips', 'silicio'],
+  ['n-type / p-type', 'two kinds of semiconductor, with extra electrons (n) or missing electrons (p)', 'di tipo n / di tipo p'],
+  ['junction', 'the area where the two layers of a solar cell meet', 'giunzione'],
+  ['photon', 'a tiny particle of light energy', 'fotone'],
+  ['stream', 'a continuous flow', 'flusso'],
+  ['to hit', 'to strike', 'colpire'],
+  ['electron', 'a very small particle with a negative electric charge', 'elettrone'],
+  ['free', 'not attached to an atom, able to move', 'libero'],
+  ['wire', 'a thin metal thread that carries electricity', 'filo (elettrico)'],
+  ['geothermal energy', 'energy from the heat inside the Earth', 'energia geotermica'],
+  ['volcanic activity', 'the movement of hot material inside and out of volcanoes', 'attività vulcanica'],
+  ['to drill', 'to make a deep hole in the ground', 'trivellare, perforare'],
+  ['injection well', 'a deep hole through which cold water is pumped down to the hot rocks', 'pozzo di iniezione'],
+  ['to pump', 'to push a liquid or gas with a machine', 'pompare'],
+  ['surface', 'the top part of the ground', 'superficie'],
+  ['heat exchanger', 'a device that passes heat from one liquid to another', 'scambiatore di calore'],
+  ['hotspot', 'a place where the heat of the Earth is very close to the surface', 'punto caldo, area geotermica'],
+  ['to cool down', 'to become colder', 'raffreddarsi'],
+  ['renewable', 'that can be replaced naturally and does not run out', 'rinnovabile'],
+  ['biomass', 'organic material, such as wood, crops and waste, used to produce energy', 'biomassa'],
+  ['organic', 'that comes from living things', 'organico'],
+  ['crops', 'plants grown by farmers', 'colture, raccolti'],
+  ['household waste / rubbish', 'what people throw away at home', 'rifiuti domestici'],
+  ['incinerator', 'a plant where rubbish is burnt', 'inceneritore, termovalorizzatore'],
+  ['to decompose', 'to break down slowly, as dead plants and food do', 'decomporsi'],
+  ['methane', 'a gas produced when organic waste decomposes, which can be burnt as fuel', 'metano'],
+  ['biogas', 'a gas, mainly methane, produced from organic waste', 'biogas'],
+  ['biofuel', 'a fuel made from plants, such as bioethanol or biodiesel', 'biocarburante'],
+  ['carbon dioxide (CO₂)', 'a gas produced when fuel is burnt; it traps heat in the atmosphere', 'anidride carbonica'],
+  ['to absorb', 'to take in something, such as a gas or heat', 'assorbire'],
+  ['to release', 'to let something go out', 'rilasciare, emettere']
+];
+
+/* ---------- Render text ---------- */
+function renderText() {
+  document.getElementById('textBody').innerHTML = TEXT.map(p => `<p>${p}</p>`).join('');
+}
+
+/* ---------- Scenes ---------- */
+const S = { idx: 0, sub: 0, tries: 0, timers: [], started: false, checking: false, completed: false };
+const MAX_TRIES = 3;
+
+function renderSchema() {
+  document.getElementById('schema').innerHTML = SCHEMA.map(col => `
+    <div class="scol"><h4>${col.title}</h4>
+      ${col.boxes.map(b => `<div class="sbox" id="${b}">?</div>`).join('')}
+    </div>`).join('');
+}
+
+function updateSteps() {
+  const sc = SCENES[S.idx];
+  document.getElementById('steps').textContent = sc
+    ? `Scene ${S.idx + 1} / ${SCENES.length} · Question ${qNum()} / ${qTot()}`
+    : `Scene ${SCENES.length} / ${SCENES.length}`;
+  document.querySelectorAll('.sbox').forEach(b => b.classList.remove('cur'));
+  if (sc) document.getElementById(sc.box).classList.add('cur');
+}
+
+/* the sentences of the text shown as subtitles in each scene */
+function sentences(html) {
+  return html.replace(/<span class="sub">.*?<\/span>\s*/, '').replace(/<[^>]+>/g, '').split(/(?<=[.!?])\s+(?=[A-Z])/);
+}
+function captionsFor(i) {
+  return sentences(TEXT[i]);
+}
+/* reading time: about 0.4 s per word, at least 3.5 s per sentence */
+const readTime = c => Math.max(3500, c.split(/\s+/).length * 400);
+
+function clearTimers() { S.timers.forEach(clearTimeout); S.timers = []; }
+
+/* new scene: draw it, then play its first sentence */
+function playScene() {
+  const sc = SCENES[S.idx];
+  S.sub = 0; S.tries = 0;
+  document.getElementById('stage').innerHTML = `<svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Scene ${S.idx + 1}">${sc.svg}</svg><div class="cap" id="cap"></div>`;
+  updateSteps();
+  playSentence(false);
+}
+
+/* one sentence as a subtitle; when it disappears the scene stops and the question appears */
+function playSentence(keepAnswers) {
+  const caption = captionsFor(S.idx)[S.sub];
+  const ms = readTime(caption);
+  const stage = document.getElementById('stage');
+  const cap = document.getElementById('cap');
+  stage.classList.remove('paused');
+  document.getElementById('qbox').classList.remove('show');
+  if (!keepAnswers) renderQuestion();
+  lockQuestion(true);
+  document.getElementById('sstatus').textContent = 'Watch the scene and read the text carefully.';
+  document.getElementById('playBtn').disabled = true;
+  const bar = document.querySelector('#sprog i');
+  bar.style.transition = 'none'; bar.style.width = '0';
+  bar.offsetWidth;
+  bar.style.transition = `width ${ms / 1000}s linear`; bar.style.width = '100%';
+  clearTimers();
+  cap.classList.remove('hide');
+  cap.textContent = caption;
+  S.timers.push(setTimeout(() => {
+    if (!currentQs().length) { nextStop(); return; }   /* sentence without a question: go on */
+    cap.classList.add('hide');
+    setTimeout(() => { cap.textContent = ''; }, 300);
+    stage.classList.add('paused');
+    document.getElementById('qbox').classList.add('show');
+    showQuestion();
+  }, ms));
+}
+
+function lockText(on) {
+  if (S.completed) on = false;
+  document.getElementById('textCard').classList.toggle('locked', on);
+  document.getElementById('glossary').classList.toggle('locked', on);
+}
+
+function startScene() {
+  lockText(true);
+  if (!S.started) { S.started = true; document.getElementById('playBtn').textContent = '▶ Playing'; }
+  playScene();
+  saveProgress();
+}
+
+function currentQs() { return STOPS[SCENES[S.idx].box][S.sub]; }
+/* questions counted only on sentences that have a question */
+function qTot() { return STOPS[SCENES[S.idx].box].filter(x => x.length).length; }
+function qNum() { return Math.max(1, STOPS[SCENES[S.idx].box].slice(0, S.sub + 1).filter(x => x.length).length); }
+
+function renderQuestion() {
+  const qs = currentQs();
+  const qb = document.getElementById('qbox');
+  qb.innerHTML = `<h4>Scene ${S.idx + 1} of ${SCENES.length} · Question ${qNum()} of ${qTot()}</h4>` + qs.map((q, i) => `
+    <div class="ex-item">
+      <div class="prompt">${qs.length > 1 ? (i + 1) + '. ' : ''}${q.q}</div>
+      <input type="text" id="sa${i}" autocomplete="off" spellcheck="false">
+      <div class="fb" id="sf${i}"></div>
+    </div>`).join('') + `<div class="row" id="srow"><button onclick="checkScene()">Check</button></div>`;
+  qb.onkeydown = e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); checkScene(); } };
+}
+
+function lockQuestion(on) {
+  document.querySelectorAll('#qbox input, #qbox button').forEach(el => { el.disabled = on; });
+}
+
+function showQuestion() {
+  lockQuestion(false);
+  S.checking = false;
+  document.getElementById('sstatus').textContent = 'The text has disappeared. Answer the question.';
+  const first = document.getElementById('sa0');
+  if (first) first.focus({ preventScroll: true });
+}
+
+function norm(s) {
+  return s.toLowerCase()
+    .replace(/[’']/g, "'")
+    .replace(/[–—]/g, '-')
+    .replace(/[.,;:!?"“”]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function matches(q, val) {
+  const v = norm(val);
+  if (!v) return false;
+  const has = w => {
+    const k = norm(w);
+    return /^[a-z0-9]+$/.test(k) && k.length <= 3 ? new RegExp('\\b' + k + '(s|es)?\\b').test(v) : v.includes(k);
+  };
+  if (q.all && !q.all.every(group => group.some(has))) return false;
+  if (q.any && q.any.filter(has).length < (q.min || 1)) return false;
+  return true;
+}
+
+function fillBox() {
+  const sc = SCENES[S.idx];
+  const b = document.getElementById(sc.box);
+  b.textContent = sc.label;
+  b.classList.remove('cur');
+  b.classList.add('filled');
+}
+
+function checkScene() {
+  if (S.checking) return;
+  S.checking = true;
+  const qs = currentQs();
+  let allOk = true;
+  qs.forEach((q, i) => {
+    const inp = document.getElementById('sa' + i);
+    const fb = document.getElementById('sf' + i);
+    const ok = matches(q, inp.value);
+    inp.classList.remove('right', 'wrong');
+    inp.classList.add(ok ? 'right' : 'wrong');
+    fb.className = 'fb ' + (ok ? 'right' : 'wrong');
+    fb.textContent = ok ? 'Correct!' : 'Not correct.';
+    if (!ok) allOk = false;
+  });
+  S.tries++;
+  if (allOk) {
+    setTimeout(nextStop, 900);
+  } else if (S.tries >= MAX_TRIES) {
+    qs.forEach((q, i) => {
+      const fb = document.getElementById('sf' + i);
+      if (fb.classList.contains('wrong')) fb.innerHTML = 'The correct answer is: <strong>' + q.sol + '</strong>';
+    });
+    document.getElementById('srow').innerHTML = '<button onclick="nextStop()">Continue ▶</button>';
+    document.getElementById('sstatus').textContent = 'Read the correct answer, then press Continue.';
+  } else {
+    const left = MAX_TRIES - S.tries;
+    document.getElementById('sstatus').textContent = `Not correct: read the sentence again (${left} ${left === 1 ? 'attempt' : 'attempts'} left).`;
+    setTimeout(() => playSentence(true), 1200);
+  }
+}
+
+/* next sentence of the same scene, or next scene */
+function nextStop() {
+  S.tries = 0;
+  if (S.sub < STOPS[SCENES[S.idx].box].length - 1) {
+    S.sub++;
+    updateSteps();
+    playSentence(false);
+    saveProgress();
+    return;
+  }
+  fillBox();
+  nextScene();
+  saveProgress();
+}
+
+/* go on from the sentence where the student stopped (after leaving the page) */
+function resumeScene() {
+  lockText(true);
+  S.started = true;
+  const pb = document.getElementById('playBtn');
+  pb.textContent = '▶ Playing'; pb.onclick = startScene;
+  const sc = SCENES[S.idx];
+  S.tries = 0;
+  document.getElementById('stage').classList.remove('paused');
+  document.getElementById('stage').innerHTML = `<svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Scene ${S.idx + 1}">${sc.svg}</svg><div class="cap" id="cap"></div>`;
+  updateSteps();
+  playSentence(false);
+}
+
+/* ---------- Progress saved on the tablet ---------- */
+const SAVE_KEY = 're2-sun-earth-v1';
+let RESTORING = false;
+function saveProgress() {
+  if (RESTORING) return;
+  const fields = {}, fbs = {}, scores = {};
+  document.querySelectorAll('#exercises input, #exercises textarea').forEach(el => {
+    if (el.id) fields[el.id] = { v: el.value, c: el.classList.contains('right') ? 'right' : el.classList.contains('wrong') ? 'wrong' : '' };
+  });
+  document.querySelectorAll('#exercises .fb').forEach(el => { if (el.id) fbs[el.id] = { c: el.className, h: el.innerHTML }; });
+  document.querySelectorAll('#exercises .score').forEach(el => { scores[el.id] = el.textContent; });
+  const data = {
+    scenes: { idx: S.idx, sub: S.sub, started: S.started, done: S.idx >= SCENES.length, completed: S.completed },
+    step: STEP, fields, fbs, scores, wrong: WRONG
+  };
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(data)); } catch (e) {}
+}
+function clearProgress() { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
+
+function restoreProgress() {
+  let data;
+  try { data = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch (e) { data = null; }
+  if (!data) return 0;
+  RESTORING = true;
+  /* exercises */
+  Object.entries(data.fields || {}).forEach(([id, f]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.value = f.v;
+    if (f.c) el.classList.add(f.c);
+    el.dispatchEvent(new Event('input'));
+  });
+  Object.entries(data.fbs || {}).forEach(([id, f]) => { const el = document.getElementById(id); if (el) { el.className = f.c; el.innerHTML = f.h; } });
+  Object.entries(data.scores || {}).forEach(([id, t]) => { const el = document.getElementById(id); if (el) el.textContent = t; });
+  Object.assign(WRONG, data.wrong || {});
+  /* scenes: the boxes already completed stay completed */
+  const sc = data.scenes || {};
+  if (sc.completed || sc.done) {
+    S.completed = true;
+    SCENES.forEach((s, i) => { S.idx = i; fillBox(); });
+  }
+  const idx = Math.max(0, Math.min(SCENES.length, sc.idx || 0));
+  for (let i = 0; i < idx; i++) { S.idx = i; fillBox(); }
+  S.idx = idx;
+  S.sub = sc.sub || 0;
+  const pb = document.getElementById('playBtn');
+  if (sc.done || idx >= SCENES.length) {
+    S.started = true;
+    updateSteps();
+    document.getElementById('sdone').classList.add('show');
+    lockText(false);
+    document.getElementById('sstatus').textContent = '';
+    pb.textContent = '↺ Watch again'; pb.onclick = restartScenes;
+  } else if (sc.started) {
+    if (S.sub >= STOPS[SCENES[S.idx].box].length) S.sub = 0;
+    updateSteps();
+    lockText(true);
+    pb.textContent = '▶ Continue'; pb.onclick = resumeScene;
+    document.getElementById('sstatus').textContent = 'Your work has been saved. Press Continue to go on from where you stopped.';
+    document.getElementById('stage').innerHTML = `<svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${SCENES[S.idx].svg}</svg>`;
+    document.getElementById('stage').classList.add('paused');
+  } else {
+    S.idx = 0; S.sub = 0; updateSteps();
+  }
+  RESTORING = false;
+  return data.step || 0;
+}
+
+function nextScene() {
+  S.idx++;
+  document.getElementById('qbox').classList.remove('show');
+  if (S.idx >= SCENES.length) {
+    clearTimers();
+    updateSteps();
+    S.completed = true;
+    document.getElementById('sdone').classList.add('show');
+    lockText(false);
+    document.getElementById('sstatus').textContent = '';
+    document.getElementById('playBtn').textContent = '↺ Watch again';
+    document.getElementById('playBtn').disabled = false;
+    document.getElementById('playBtn').onclick = restartScenes;
+    return;
+  }
+  playScene();
+}
+
+/* watch the scenes again: the completed diagram and the text stay available */
+function restartScenes() {
+  S.idx = 0;
+  if (!S.completed) { lockText(true); renderSchema(); }
+  document.getElementById('sdone').classList.remove('show');
+  document.getElementById('playBtn').onclick = startScene;
+  document.getElementById('playBtn').textContent = '▶ Playing';
+  playScene();
+  saveProgress();
+}
+
+function drawCover() {
+  /* first frame of scene 1, still, before Start */
+  document.getElementById('stage').innerHTML = `<svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${SCENES[0].svg}</svg>`;
+  document.getElementById('stage').classList.add('paused');
+}
+
+/* ---------- Exercises ---------- */
+function renderExercises() {
+  ['key', 'label', 'vocab', 'gap', 'passive', 'process'].forEach(key => {
+    const box = document.getElementById(key + 'Ex');
+    box.innerHTML = EXERCISES[key].map((it, i) => `
+      <div class="ex-item">
+        <div class="prompt">${i + 1}. ${it.prompt}</div>
+        ${it.start ? `<div class="hint">Start with: <em>${it.start}</em></div>` : ''}
+        ${it.start ? `<textarea id="${key}${i}" rows="2" style="min-height:52px" spellcheck="false"></textarea>` : `<input type="text" id="${key}${i}" autocomplete="off" spellcheck="false">`}
+        <div class="fb" id="${key}fb${i}"></div>
+      </div>`).join('');
+    box.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) { e.preventDefault(); checkEx(key); } };
+  });
+}
+
+/* wrong attempts per sentence: the solution is shown only after two attempts */
+const WRONG = {};
+const MIN_TRIES = 2;
+
+function checkEx(key) {
+  let score = 0;
+  WRONG[key] = WRONG[key] || [];
+  EXERCISES[key].forEach((it, i) => {
+    const input = document.getElementById(key + i);
+    const fb = document.getElementById(key + 'fb' + i);
+    const val = norm(input.value);
+    input.classList.remove('right', 'wrong');
+    fb.className = 'fb';
+    if (!val) { fb.textContent = ''; return; }
+    if (it.ok.map(norm).includes(val)) {
+      score++;
+      input.classList.add('right');
+      fb.classList.add('right');
+      fb.textContent = 'Correct!';
+    } else {
+      WRONG[key][i] = (WRONG[key][i] || 0) + 1;
+      input.classList.add('wrong');
+      fb.classList.add('wrong');
+      fb.textContent = 'Not quite. Check spelling and verb form, then try again.';
+    }
+  });
+  document.getElementById(key + 'Score').textContent = `${score} / ${EXERCISES[key].length}`;
+}
+
+function showSolutions(key) {
+  const w = WRONG[key] || [];
+  EXERCISES[key].forEach((it, i) => {
+    const input = document.getElementById(key + i);
+    const fb = document.getElementById(key + 'fb' + i);
+    if (input.classList.contains('right')) return;
+    fb.className = 'fb';
+    if ((w[i] || 0) >= MIN_TRIES) fb.innerHTML = `Solution: <strong>${it.sol || it.ok[0]}</strong>`;
+    else fb.textContent = (w[i] || 0) === 1 ? 'Try once more before seeing the solution.' : 'Try this one first: write an answer and press Check.';
+  });
+}
+
+function resetEx(key) {
+  WRONG[key] = [];
+  EXERCISES[key].forEach((it, i) => {
+    const input = document.getElementById(key + i);
+    input.value = '';
+    input.classList.remove('right', 'wrong');
+    const fb = document.getElementById(key + 'fb' + i);
+    fb.className = 'fb';
+    fb.textContent = '';
+  });
+  document.getElementById(key + 'Score').textContent = '';
+}
+
+/* model answers: available only after writing a real attempt */
+const words = t => (t.trim().match(/[A-Za-z']+/g) || []).length;
+function gate(areaId, btnId, gateId, min) {
+  const area = document.getElementById(areaId), btn = document.getElementById(btnId), g = document.getElementById(gateId);
+  const upd = () => {
+    const n = words(area.value);
+    btn.disabled = n < min;
+    g.textContent = n < min ? `Write at least ${min} words to see the model (${n}/${min}).` : '';
+  };
+  area.addEventListener('input', upd);
+  upd();
+}
+
+/* start the whole page again: scenes, text lock, all exercises */
+function restartAll() {
+  if (!confirmRestart()) return;
+  clearTimers();
+  Object.assign(S, { idx: 0, sub: 0, tries: 0, started: false, checking: false, completed: false });
+  renderSchema(); updateSteps(); drawCover(); lockText(false);
+  document.getElementById('qbox').classList.remove('show');
+  document.getElementById('sdone').classList.remove('show');
+  document.querySelector('#sprog i').style.cssText = 'width:0';
+  document.getElementById('sstatus').textContent = 'Press Start to watch the first scene.';
+  const pb = document.getElementById('playBtn');
+  pb.textContent = '▶ Start'; pb.disabled = false; pb.onclick = startScene;
+  Object.keys(EXERCISES).forEach(resetEx);
+  document.querySelectorAll('#transEx textarea, #summary').forEach(t => { t.value = ''; t.dispatchEvent(new Event('input')); });
+  document.querySelectorAll('.model.show').forEach(m => m.classList.remove('show'));
+  document.querySelectorAll('.model').forEach(m => { const btn = m.previousElementSibling && m.previousElementSibling.querySelector('button'); if (btn) btn.textContent = 'Show model answer'; });
+  clearProgress();
+  goStep(0);
+}
+/* a small in-page confirmation (no browser pop-up) */
+let RESTART_ARMED = false;
+function confirmRestart() {
+  if (RESTART_ARMED) { RESTART_ARMED = false; return true; }
+  RESTART_ARMED = true;
+  document.querySelectorAll('button[onclick="restartAll()"]').forEach(btn => { btn.textContent = 'Press again to delete all your answers'; });
+  setTimeout(() => { RESTART_ARMED = false; document.querySelectorAll('button[onclick="restartAll()"]').forEach(btn => { btn.textContent = '↺ Start everything again'; }); }, 4000);
+  return false;
+}
+
+/* one activity at a time: scenes, text, each exercise, glossary */
+let STEP = 0;
+function steps() {
+  const list = [{ sec: 'glossary', name: 'Glossary' }, { sec: 'scenes', name: 'Scenes' }, { sec: 'text', name: 'Text' }];
+  document.querySelectorAll('#exercises .excard').forEach((c, i) => list.push({ sec: 'exercises', card: i, name: 'Exercise ' + (i + 1) }));
+  list.push({ sec: 'flashcards', name: 'Flashcards' });
+  return list;
+}
+function stepOf(sec) { return steps().findIndex(st => st.sec === sec); }
+/* the tablet's Back button goes to the previous activity instead of leaving the page */
+function goStep(n, fromHistory) {
+  const list = steps();
+  const old = STEP;
+  STEP = Math.max(0, Math.min(list.length - 1, n));
+  if (!fromHistory && STEP !== old) { try { history.pushState({ step: STEP }, ''); } catch (e) {} }
+  saveProgress();
+  const cur = list[STEP];
+  document.querySelectorAll('main > section').forEach(sec => sec.classList.toggle('on', sec.id === cur.sec));
+  document.querySelectorAll('#exercises .excard').forEach((c, i) => c.classList.toggle('active', i === cur.card));
+  document.querySelectorAll('nav.toc a').forEach(a => a.classList.toggle('on', a.dataset.sec === cur.sec));
+  const prev = list[STEP - 1], next = list[STEP + 1];
+  const nav = `
+    <button class="ghost" onclick="goStep(STEP - 1)" ${prev ? '' : 'disabled'}>← ${prev ? prev.name : 'Previous'}</button>
+    <span class="where">${cur.name} · ${STEP + 1} of ${list.length}</span>
+    ${next ? `<button onclick="goStep(STEP + 1)">${next.name} →</button>` : '<button onclick="restartAll()">↺ Start everything again</button>'}`;
+  document.getElementById('stepTop').innerHTML = nav;
+  document.getElementById('stepBottom').innerHTML = nav;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleModel(id, btn) {
+  const el = document.getElementById(id);
+  el.classList.toggle('show');
+  btn.textContent = el.classList.contains('show') ? 'Hide model answer' : 'Show model answer';
+}
+
+/* ---------- Glossary ---------- */
+function renderGlossary() {
+  const q = norm(document.getElementById('glossSearch').value);
+  const rows = GLOSSARY.filter(r => !q || norm(r.join(' ')).includes(q));
+  document.getElementById('glossBody').innerHTML = rows.length
+    ? rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')
+    : '<tr><td colspan="3">No term found.</td></tr>';
+}
+
+/* ---------- Downloads (Word) ---------- */
+const DOC_STYLE = `
+  body { font-family: Calibri, Arial, sans-serif; font-size: 12pt; line-height: 1.4; }
+  h1 { font-size: 18pt; color: #a85400; }
+  p { margin: 0 0 8pt; text-align: justify; }
+  em { font-style: normal; font-weight: bold; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #999; padding: 4pt 6pt; vertical-align: top; font-size: 11pt; }
+  th { background: #ffe3a1; }
+  .note { color: #5b6475; font-size: 10pt; }`;
+
+function wordFile(title, bodyHtml, filename) {
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head><meta charset="utf-8"><title>${title}</title><style>${DOC_STYLE}</style></head>
+<body>${bodyHtml}</body></html>`;
+  const blob = new Blob(['﻿', html], { type: 'application/msword' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+
+const NOTE = '<p class="note">Renewable Energy 2: Sun and Earth – Technical English</p>';
+
+function downloadText() {
+  wordFile('Renewable energy 2: sun and earth',
+    `<h1>Renewable energy 2: sun and earth</h1>${NOTE}${TEXT.map(p => `<p>${p.replace(/<span class="sub">(.*?)<\/span>/, '<b>$1</b>')}</p>`).join('')}`,
+    'sun-and-earth-text.doc');
+}
+
+function downloadGlossary() {
+  wordFile('Sun and Earth – Glossary',
+    `<h1>Renewable Energy 2: Sun and Earth – Glossary</h1>${NOTE}<table><tr><th>Term</th><th>Definition</th><th>Italiano</th></tr>${GLOSSARY.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table>`,
+    'sun-and-earth-glossary.doc');
+}
+
+renderText();
+renderSchema();
+updateSteps();
+drawCover();
+renderExercises();
+document.getElementById('summaryModel').textContent = SUMMARY_MODEL;
+document.getElementById('labelPic').innerHTML = LABEL_SVG;
+document.getElementById('transEx').innerHTML = TRANS.map((t, i) => `
+  <div class="ex-item">
+    <div class="prompt">${i + 1}. ${t[0]}</div>
+    <textarea id="tr${i}" rows="2" style="min-height:52px" placeholder="Write your translation…"></textarea>
+    <div class="row" style="margin-top:6px"><button class="ghost" id="trb${i}" disabled onclick="toggleModel('trm${i}', this)">Show model answer</button><span class="gate" id="trg${i}"></span></div>
+    <div class="model" id="trm${i}">${t[1]}</div>
+  </div>`).join('');
+renderGlossary();
+TRANS.forEach((t, i) => gate('tr' + i, 'trb' + i, 'trg' + i, 5));
+gate('summary', 'summaryBtn', 'summaryGate', 80);
+const savedStep = restoreProgress();
+STEP = -1;
+goStep(savedStep, true);
+try { history.replaceState({ step: STEP }, ''); } catch (e) {}
+window.addEventListener('popstate', e => { if (e.state && typeof e.state.step === 'number') goStep(e.state.step, true); });
+/* save every answer as it is typed, checked or reset */
+document.getElementById('exercises').addEventListener('input', saveProgress);
+document.getElementById('exercises').addEventListener('click', e => { if (e.target.tagName === 'BUTTON') setTimeout(saveProgress, 0); });
+window.addEventListener('pagehide', saveProgress);
+</script>
+<style>body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;} input, textarea, [class*="save"], [class*="save"] *, [id*="save"], [id*="Save"]{-webkit-user-select:text;user-select:text;}</style>
+<script>
+/* ================= NIENTE COPIA-INCOLLA negli esercizi (tutto il sito) ================= */
+(function(){
+  const FIELD='input:not([type=password]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]):not(.save-import-input):not(#importInput):not(#impInput):not([placeholder*="codice"]), textarea';
+  const FREE='[class*="save"],[id*="save"],[id*="Save"]';   /* codice di salvataggio: si copia e si incolla */
+  const last=new WeakMap();
+  const isField=el=>el&&el.matches&&el.matches(FIELD)&&!el.closest(FREE);
+  const anyField=el=>el&&el.closest&&el.closest("input,textarea");
+  function warn(el){
+    let n=el.parentElement&&el.parentElement.querySelector(".nopaste");
+    if(!n){n=document.createElement("div");n.className="nopaste";n.style.cssText="font-size:13px;font-weight:700;color:#c0392b;margin:4px 0";el.insertAdjacentElement("afterend",n);}
+    n.textContent="\u270B Qui non si può incollare: scrivi tu la risposta.";
+    clearTimeout(n._t);n._t=setTimeout(()=>n.remove(),4000);
+  }
+  ["paste","drop"].forEach(ev=>document.addEventListener(ev,e=>{const el=e.target.closest&&e.target.closest("input,textarea");if(isField(el)){e.preventDefault();warn(el);}},true));
+  document.addEventListener("focusin",e=>{if(isField(e.target))last.set(e.target,e.target.value);});
+  document.addEventListener("beforeinput",e=>{
+    const el=e.target;if(!isField(el))return;
+    last.set(el,el.value);
+    if(/^insertFrom(Paste|Drop)/.test(e.inputType)||((e.data||"").length>30)){e.preventDefault();warn(el);}
+  },true);
+  document.addEventListener("input",e=>{
+    const el=e.target;if(!isField(el))return;
+    const prev=last.has(el)?last.get(el):"";
+    if(el.value.length-prev.length>30){el.value=prev;warn(el);e.stopImmediatePropagation();}
+    else last.set(el,el.value);
+  },true);
+  /* niente copia del testo della pagina (consegne, frasi, testi); dentro le proprie risposte e il codice di salvataggio si può */
+  ["copy","cut"].forEach(ev=>document.addEventListener(ev,e=>{
+    if(anyField(document.activeElement)||anyField(e.target))return;
+    const s=document.getSelection(),a=s&&s.anchorNode&&(s.anchorNode.nodeType===1?s.anchorNode:s.anchorNode.parentElement);
+    if(a&&a.closest&&(a.closest(FREE)||anyField(a)))return;
+    if(e.target.closest&&e.target.closest(FREE))return;
+    e.preventDefault();
+  },true));
+  document.addEventListener("contextmenu",e=>{if(!anyField(e.target)&&!(e.target.closest&&e.target.closest(FREE)))e.preventDefault();},true);
+  document.addEventListener("selectstart",e=>{const t=e.target.nodeType===1?e.target:e.target.parentElement;if(t&&!anyField(t)&&!t.closest(FREE))e.preventDefault();},true);
+})();
+</script>
+<script>
+/* ---------- Flashcards ---------- */
+const FC_CARDS = [
+ {
+  "q": "What are the two ways of producing electricity from the sun?",
+  "a": "With a <strong>solar furnace</strong>, which uses the <strong>heat</strong> of the sun to produce steam, and with <strong>solar cells</strong>, which turn <strong>sunlight directly into electricity</strong>."
+ },
+ {
+  "q": "How does a solar furnace concentrate the sun's rays?",
+  "a": "Hundreds of <strong>flat mirrors follow the sun</strong> and <strong>reflect its rays onto a large curved mirror</strong>, which <strong>concentrates them on a small area</strong>, where the temperature can reach <strong>more than 3,000 °C</strong>."
+ },
+ {
+  "q": "How does a solar furnace produce electricity?",
+  "a": "The heat <strong>boils water</strong>; the steam is collected in a <strong>steam drum</strong> and sent to a <strong>turbine</strong>, which turns a <strong>generator</strong>. Then the steam is cooled in a <strong>condenser</strong>."
+ },
+ {
+  "q": "What is a solar cell made of?",
+  "a": "It is made of <strong>two thin layers of semiconducting material</strong>, usually <strong>silicon</strong>: an <strong>n-type</strong> and a <strong>p-type semiconductor</strong>. The area where they meet is the <strong>junction</strong>."
+ },
+ {
+  "q": "What is a photon?",
+  "a": "It is a <strong>tiny particle of energy</strong>: light is made of <strong>streams of photons</strong>."
+ },
+ {
+  "q": "How does a solar cell produce an electric current?",
+  "a": "When a <strong>photon hits an atom</strong> of the semiconductor, it passes its energy to an <strong>electron</strong>, which becomes <strong>free</strong>. The free electrons <strong>flow from the n-type layer, through a wire, to the p-type layer</strong>: this flow is an <strong>electric current</strong>."
+ },
+ {
+  "q": "Where does geothermal energy come from?",
+  "a": "From the <strong>heat inside the Earth</strong>. In regions with <strong>volcanic activity</strong>, rocks deep underground are <strong>heated naturally</strong>."
+ },
+ {
+  "q": "How does a geothermal power station work?",
+  "a": "Holes are <strong>drilled thousands of metres deep</strong>. Cold water is <strong>pumped down an injection well</strong> and <strong>heated by the hot rocks</strong>. The hot water returns to the surface and its heat produces <strong>steam in a heat exchanger</strong>; the steam turns a <strong>turbine</strong>."
+ },
+ {
+  "q": "Where can geothermal energy be produced? Is it completely renewable?",
+  "a": "Only in a few <strong>hotspots</strong>, such as <strong>Iceland, Japan, New Zealand, California</strong> and <strong>Larderello in Tuscany</strong>. It is <strong>not completely renewable</strong>, because the <strong>hot rocks can slowly cool down</strong>."
+ },
+ {
+  "q": "What is biomass, and how can it produce electricity?",
+  "a": "It is <strong>organic material</strong>, such as <strong>wood, crops and household waste</strong>. It can be <strong>burnt in incinerators</strong> to boil water and produce steam for a turbine."
+ },
+ {
+  "q": "What are biofuels?",
+  "a": "They are <strong>fuels made from crops</strong> grown specially, like <strong>bioethanol and biodiesel</strong>. They can be used <strong>in cars</strong> or <strong>burnt to generate electricity</strong>."
+ },
+ {
+  "q": "Why is biomass not a completely clean source of energy?",
+  "a": "Because <strong>burning it releases carbon dioxide</strong>, even if the plants <strong>absorbed this gas while they were growing</strong>."
+ },
+ {
+  "q": "Describe how a solar cell works. Use first, then, after that and finally.",
+  "a": "<strong>First</strong>, a photon hits an atom of the semiconductor. <strong>Then</strong> it passes its energy to an electron. <strong>After that</strong>, the electron becomes free. <strong>Finally</strong>, the free electrons flow through a wire and create a current."
+ },
+ {
+  "q": "Compare a solar furnace and a geothermal power station. What is the same and what is different?",
+  "a": "In both, <strong>heat produces steam that turns a turbine and a generator</strong>. In a solar furnace the heat comes from <strong>the sun, concentrated by mirrors</strong>; in a geothermal plant it comes from <strong>hot rocks inside the Earth</strong>."
+ }
+];
+let fcCur = 0, fcSeen = {};
+function fcVoice() {
+  const v = speechSynthesis.getVoices();
+  const gb = v.filter(x => /^en[-_]gb/i.test(x.lang) || /united kingdom|\buk\b|british/i.test(x.name));
+  const good = x => /google|natural|online|enhanced|premium/i.test(x.name);
+  return gb.find(good) || gb[0] || null;
+}
+function fcSay(side) {
+  if (!('speechSynthesis' in window)) return;
+  const btn = document.querySelector(side === 'q' ? '#fcSayQ' : '#fcSayA');
+  if (speechSynthesis.speaking) { speechSynthesis.cancel(); document.querySelectorAll('.fc-say').forEach(b => b.classList.remove('on')); return; }
+  const d = document.createElement('div'); d.innerHTML = FC_CARDS[fcCur][side];
+  const u = new SpeechSynthesisUtterance(d.textContent.replace(/^T\d\.\d\s*·\s*/, ''));
+  const v = fcVoice(); if (v) u.voice = v; u.lang = 'en-GB'; u.rate = 0.9;
+  u.onend = u.onerror = () => btn.classList.remove('on');
+  btn.classList.add('on'); speechSynthesis.speak(u);
+}
+if ('speechSynthesis' in window) { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices(); }
+else document.querySelectorAll('.fc-say').forEach(b => b.style.display = 'none');
+function fcRender() {
+  if ('speechSynthesis' in window) { speechSynthesis.cancel(); document.querySelectorAll('.fc-say').forEach(b => b.classList.remove('on')); }
+  const c = FC_CARDS[fcCur];
+  document.getElementById('fcQ').innerHTML = c.q;
+  document.getElementById('fcA').innerHTML = c.a;
+  document.getElementById('fcCard').classList.remove('flipped');
+  fcSeen[fcCur] = true;
+  const pct = Math.round(Object.keys(fcSeen).length / FC_CARDS.length * 100);
+  document.getElementById('fcCount').textContent = 'Card ' + (fcCur + 1) + ' of ' + FC_CARDS.length;
+  document.getElementById('fcPct').textContent = pct + '%';
+  document.getElementById('fcFill').style.width = pct + '%';
+  document.querySelectorAll('#fcDots button').forEach((d, i) => { d.classList.toggle('active', i === fcCur); d.classList.toggle('seen', i !== fcCur && !!fcSeen[i]); });
+  document.getElementById('fcPrev').disabled = fcCur === 0;
+  document.getElementById('fcNext').textContent = fcCur === FC_CARDS.length - 1 ? 'Finish' : 'Next →';
+}
+function fcFlip() { document.getElementById('fcCard').classList.toggle('flipped'); }
+function fcGo(d) {
+  if (d === 1 && fcCur === FC_CARDS.length - 1) { document.getElementById('fcMain').style.display = 'none'; document.getElementById('fcDone').style.display = 'block'; return; }
+  fcCur = Math.max(0, Math.min(FC_CARDS.length - 1, fcCur + d)); fcRender();
+}
+function fcRestart() { fcCur = 0; fcSeen = {}; document.getElementById('fcDone').style.display = 'none'; document.getElementById('fcMain').style.display = 'block'; fcRender(); }
+FC_CARDS.forEach((c, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = i + 1; b.onclick = () => { fcCur = i; fcRender(); }; document.getElementById('fcDots').appendChild(b); });
+fcRender();
+</script>
+</body>
+</html>
