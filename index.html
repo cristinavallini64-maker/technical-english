@@ -149,7 +149,8 @@ const ICONS = {
   factory: '<path d="M2 20h20M4 20V9l5 3V9l5 3V5h4l1 15"/><path d="M15 5V2"/>',
   apple: '<path d="M12 7c-2-1.5-6-1.5-7 2.5S6 19 9 20c1.3.4 2-.3 3-.3s1.7.7 3 .3c3-1 5-6.5 4-10.5S14 5.5 12 7z"/><path d="M12 7c0-2 1-3.5 3-4"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
-  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>'
+  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+  atom: '<circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/>'
 };
 function svg(name) {
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
@@ -203,6 +204,13 @@ const TOPICS = [
     desc: 'Boiler, turbine, generator, cooling tower and chimney; fracking and why it is controversial.',
     kind: 'Text · Scenes · Exercises · Glossary',
     href: 'fossil-fuel-power-station.html'
+  },
+  {
+    area: 'Energy', icon: 'atom',
+    title: 'Nuclear Power Station',
+    desc: 'Fission and the chain reaction, the pressurised water reactor, control rods and safety systems; radioactive waste and other risks.',
+    kind: 'Text · Scenes · Exercises · Glossary',
+    href: 'nuclear-power-station.html'
   },
   {
     area: 'Electronics', icon: 'plug',
