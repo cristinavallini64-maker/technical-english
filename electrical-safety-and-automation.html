@@ -236,6 +236,7 @@
   .fc-say.on { background: var(--strong); }
   .fc-done { display: none; text-align: center; padding: 24px 0; }
 </style>
+<script src="https://cristinavallini64-maker.github.io/grammar-tutor/tracker.js"></script>
 </head>
 <body>
 
@@ -1045,6 +1046,12 @@ function checkEx(key) {
     }
   });
   document.getElementById(key + 'Score').textContent = `${score} / ${EXERCISES[key].length}`;
+  if (window.EFTrack) {   /* tracker: [t1] = prima correzione di questo esercizio; senza [t1] = ogni correzione (il cruscotto tiene la migliore) */
+    const tot = EXERCISES[key].length, base = 'punteggio:' + document.title.split(/ [–·-] /)[0] + ' · ' + key, pc = Math.round(score / tot * 100);
+    window._efFirst = window._efFirst || {};
+    if (!window._efFirst[key]) { window._efFirst[key] = 1; EFTrack.event(base + ' [t1] (su ' + tot + ')', pc); }
+    EFTrack.event(base + ' (su ' + tot + ')', pc);
+  }
 }
 
 function showSolutions(key) {
